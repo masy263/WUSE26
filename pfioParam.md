@@ -81,6 +81,10 @@
 | Dr. Reddy's                    | DRREDY | RDDA.F  | 659157 |  GUPH   |  SOIN  |  B  |
 | WiseTech Global                | WISTEC | 17W.F   | A2AGET |  TECH   |  ROHL  |  B  |
 | Roche                          | ROCHCH | RHO.F   | 851311 |  GUPH   |  EUGB  |  A  |
-
+| SAP                            | SAPGRP | SAP.F   | 716460 |  TECH   |  EUGB  |  A  |
+| Schneider Electric             | SNEIDR | SND.F   | 860180 |  INMB   |  EUGB  |  A  |
+| Toyota Motor                   | TOYOTA | TOM.F   | 853510 |  LUXS   |  JPKT  |  B  |
+| KDDI                           | KDDIJP | DIP.F   | 887603 |  ISTR   |  JPKT  |  A  |
+| NVIDEA                         | NVIDEA | NVD.F   | 918422 |  TECH   |  SOFL  |  C  |
 
 
