@@ -86,5 +86,10 @@
 | Toyota Motor                   | TOYOTA | TOM.F   | 853510 |  LUXS   |  JPKT  |  B  |
 | KDDI                           | KDDIJP | DIP.F   | 887603 |  ISTR   |  JPKT  |  A  |
 | NVIDEA                         | NVIDEA | NVD.F   | 918422 |  TECH   |  SOFL  |  C  |
+| McDonalds                      | MCDNLD | MDO.F   | 856958 |  LUXS   |  USOA  |  A  |
+| Singtel                        | SINGTL | SIT.F   | A0KFC2 |  ISTR   |  SOIN  |  A  |
+| Singapore Airlines             | SNAIRL | SIA.F   | A0MZ57 |  LUXS   |  SOIN  |  C  |
+| Dassault Systemes              | DASSYS | DSYA.F  | A3CRC5 |  TECH   |  EUGB  |  A  |
+| Caterpillar                    | CATPIL | CAT1.F  | 850598 |  INMB   |  USOA  |  B  |
 
 

@@ -90,7 +90,7 @@ for it, title in portfolio.iterrows():
   value = float(portfolio.loc[it, "N"]) * float(portfolio.loc[it, "Kurs"])
   portfolio.loc[it, "Wert"] = "%8.2f" % value
 
-  print("%s: %s x %s = %s // %s ..... %s" % (wkn,
+  print("%s: %s x %s = %s // %s ..... %s" % (portfolio.loc[it, "WKN"],
     portfolio.loc[it, "N"],
     portfolio.loc[it, "Kurs"],
     portfolio.loc[it, "Wert"],
