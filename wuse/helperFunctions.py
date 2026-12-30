@@ -204,3 +204,40 @@ def fct_dataFrame2markdownTable(df, alignment=None):
 #     df,
 #     alignment=["l", "l", "l", "r", "r", "l", "r", "l"]
 # ))
+
+import re
+import unicodedata
+
+# Reihenfolge ist wichtig: erst Trenner zu Leerzeichen, dann gezielt "_" und "-" wieder einfügen
+_REPLACEMENTS = (
+    ("_", " "), ("-", " "), (".", " "), ("!", " "),
+    ("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss"),
+    ("'", ""), ("&", " -n- "),
+    ("(", "_"), (")", "_"),
+)
+
+def fct_genFileName(name: str) -> str:
+    """Wandelt einen Titel in einen CamelCase-Dateinamen um.
+
+    >>> fct_genFileName("Rock & Roll (Live)")
+    'Rock-n-Roll_live'
+    """
+    result = name.lower()
+    for old, new in _REPLACEMENTS:
+        result = result.replace(old, new)
+
+    # übrige Akzente entfernen (é -> e)
+    result = unicodedata.normalize("NFKD", result).encode("ascii", "ignore").decode()
+
+    # alles andere Unerlaubte wird zum Worttrenner statt nur zu warnen
+    result = re.sub(r"[^a-z0-9_\- ]", " ", result)
+
+    # strip + CamelCase in einem Schritt
+    result = "".join(word[0].upper() + word[1:] for word in result.split())
+
+    # "_" am Rand entfernen, mehrere hintereinander zusammenfassen
+    result = re.sub(r"_+", "_", result).strip("_")
+
+    if not result:
+        raise ValueError(f"Aus {name!r} lässt sich kein Dateiname bilden")
+    return result

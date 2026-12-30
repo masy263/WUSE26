@@ -1,19 +1,25 @@
 import yfinance as yf
 import numpy as np
 import pandas as pd
+import sys
 
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from helperFunctions import *
+# Direkter Aufruf aus alt/ oder aus dem Projektverzeichnis.
+PROJEKT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJEKT))
+from wuse.helperFunctions import (
+    fct_dataFrame2markdownTable, fct_genFileName, fct_markdownTable2dataFrame,
+)
 
 
 # --------------------------------------------------------------
 # read input data
 # --------------------------------------------------------------
 
-portfolio    = fct_markdownTable2dataFrame("pfioParam.md")
-transactions = fct_markdownTable2dataFrame("pfioTransactionInput.md")
+portfolio    = fct_markdownTable2dataFrame(PROJEKT / "pfioParam.md")
+transactions = fct_markdownTable2dataFrame(PROJEKT / "pfioTransactionInput.md")
 
 # --------------------------------------------------------------
 # calculate invest budget
@@ -80,9 +86,12 @@ for it, title in portfolio.iterrows():
   portfolio.loc[it, "Kurs"] = "%10.4f" % price
 
   if not dividends.empty:
-    lastDividend               = dividends.iloc[-1]
+    # trailing twelve months: sum all payments of the last 365 days, so
+    # quarterly payers are not understated and old special dividends drop out
+    ttmStart                   = pd.Timestamp.now(tz=dividends.index.tz) - pd.Timedelta(days=365)
+    ttmDividend                = dividends[dividends.index >= ttmStart].sum()
     lastDividendDate           = dividends.index[-1].strftime("%y%m%d")
-    relDividend                = lastDividend / price * 100
+    relDividend                = ttmDividend / price * 100
     portfolio.loc[it, "RelDD"] = "%5.2f %% @ %s" % (relDividend, lastDividendDate)
   else:
     portfolio.loc[it, "RelDD"] = "keine..Dividende"
@@ -103,8 +112,19 @@ for it, title in portfolio.iterrows():
 
 outStrPortfolioMdTable = fct_dataFrame2markdownTable(portfolio, alignment=["l", "l", "l", "l", "l", "l", "l"])
 
-with open("portfolioOutput.md", "w") as fid:
+with open(PROJEKT / "portfolioOutput.md", "w") as fid:
   fid.write(outStrPortfolioMdTable)
+
+# --------------------------------------------------------------
+# gen output file for each portfolio title
+# --------------------------------------------------------------
+
+for it, title in portfolio.iterrows():
+  fname  = title.loc["WKN"] + "_"
+  fname += title.loc["Kurz"] + "_"
+  fname += fct_genFileName(title.loc["Name"]) + ".md"
+  print(fname)
+
 
 # portfolio, transactions = fct_linkTransactions(portfolio, transactions)
 

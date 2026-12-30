@@ -11,7 +11,8 @@ from pathlib import Path
 
 WHILE_INTERUPT = 10000
 
-PATH_OUTPUT_DATA = "data/"
+PROJEKT = Path(__file__).resolve().parents[1]
+PATH_OUTPUT_DATA = PROJEKT / "data"
 
 INITIAL_TARGET_VALUE = 300
 YAERLY_TARGET_VALUE_INCREASE = 0.06
@@ -40,7 +41,7 @@ MAX_NK_TYP_B = 2
 MAX_NK_TYP_C = 1
 
 MAX_AGE_PRICE = timedelta(hours=0, minutes=30)
-PRICE_FILE = "priceList.csv"
+PRICE_FILE = PROJEKT / "priceList.csv"
 
 SHOW_NEAR_NK_TRANSACTION_THRES = 0.05
 SHOW_NEAR_VK_TRANSACTION_THRES = -0.05
@@ -347,8 +348,8 @@ def fct_targetValueCalculation(transactions, portfolio):
       if title["Typ"] == "B": nkDecrease, vkIncrease = TYP_B_BUY_DECREASE * TYP_B_THRESHOLD_BUY, TYP_B_SELL_INCREASE * TYP_B_THRESHOLD_SELL
       if title["Typ"] == "C": nkDecrease, vkIncrease = TYP_C_BUY_DECREASE * TYP_C_THRESHOLD_BUY, TYP_C_SELL_INCREASE * TYP_C_THRESHOLD_SELL
 
-      if transaction["Typ"] == "VK": targetValueNew * (1 + vkIncrease)
-      if transaction["Typ"] == "EK": targetValueNew * (1 + nkDecrease)
+      if transaction["Typ"] == "VK": targetValueNew = targetValueNew * (1 + vkIncrease)
+      if transaction["Typ"] == "EK": targetValueNew = targetValueNew * (1 + nkDecrease)
 
       title[TARGET_VALUE]       = targetValueNew
       transaction[TARGET_VALUE] = targetValueNew
@@ -584,7 +585,7 @@ def fct_exportTransactionsOfEachTitle(transactions, portfolio, outFilePrefix="")
     for nr in history:
       tempTansactions[nr] = transactions[nr]
 
-    with open(outFilePrefix + title["Kurz"] + ".csv", "w") as fid:
+    with open(Path(outFilePrefix) / (title["Kurz"] + ".csv"), "w") as fid:
       fid.write(fct_printTransactions(tempTansactions))
 
 
@@ -735,9 +736,9 @@ def fct_exportPortfolioStatus(transactions, portfolio, priceFile=PRICE_FILE, out
 ## MAIN ###########################
 
 # read and process input data
-nPortfolio, portfolio = fct_readPfioParameters("pfioParam.md")
+nPortfolio, portfolio = fct_readPfioParameters(PROJEKT / "pfioParam.md")
 
-nTransact, transactions = fct_readTransactionsFromFile("pfioTransactionInput.md")
+nTransact, transactions = fct_readTransactionsFromFile(PROJEKT / "pfioTransactionInput.md")
 
 portfolio, transactions = fct_linkTransactions(portfolio, transactions)
 
@@ -751,7 +752,8 @@ transactions = fct_calculatedNkThres(transactions, portfolio)
 transactions = fct_calculatedVkThres(transactions, portfolio)
 
 # sort transactions by title
-fct_exportTransactionsOfEachTitle(transactions, portfolio, PATH_OUTPUT_DATA + "transaktionenJedesTitelNachKuerzel/")
+ausgabeordner = PATH_OUTPUT_DATA / "transaktionenJedesTitelNachKuerzel"
+fct_exportTransactionsOfEachTitle(transactions, portfolio, ausgabeordner)
 
 # process portfolio status
-portfolio = fct_exportPortfolioStatus(transactions, portfolio, outFile="portfolioStatus.txt")
+portfolio = fct_exportPortfolioStatus(transactions, portfolio, outFile=PROJEKT / "portfolioStatus.txt")
