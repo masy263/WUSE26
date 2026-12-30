@@ -87,9 +87,12 @@
 | KDDI                           | KDDIJP | DIP.F   | 887603 |  ISTR   |  JPKT  |  A  |
 | NVIDEA                         | NVIDEA | NVD.F   | 918422 |  TECH   |  SOFL  |  C  |
 | McDonalds                      | MCDNLD | MDO.F   | 856958 |  LUXS   |  USOA  |  A  |
-| Singtel                        | SINGTL | SIT.F   | A0KFC2 |  ISTR   |  SOIN  |  A  |
-| Singapore Airlines             | SNAIRL | SIA.F   | A0MZ57 |  LUXS   |  SOIN  |  C  |
+| Singtel                        | SINGTL | SIT4.F  | A0KFC2 |  ISTR   |  SOIN  |  A  |
+| Singapore Airlines             | SNAIRL | SIA1.F  | A0MZ57 |  LUXS   |  SOIN  |  C  |
 | Dassault Systemes              | DASSYS | DSYA.F  | A3CRC5 |  TECH   |  EUGB  |  A  |
 | Caterpillar                    | CATPIL | CAT1.F  | 850598 |  INMB   |  USOA  |  B  |
-
-
+| PepsiCo                        | PEPSIC | PEP.F   | 851995 |  BKON   |  USOA  |  A  |
+| Abbott Laboratories            | ABBOTT | ABL.F   | 850103 |  GUPH   |  USOA  |  A  |
+| ST Engineering                 | STENGI | SJX.F   | 910981 |  INMB   |  SOIN  |  B  |
+| Eastman Chemical               | EASTMN | EAC.F   | 889082 |  RENG   |  USOA  |  B  |
+| HP Inc.                        | HPINCP | 7HP.F   | A142VP |  TECH   |  USOA  |  B  |
